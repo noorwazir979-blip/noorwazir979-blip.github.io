@@ -315,18 +315,18 @@ if (askForm) {
   // ready-made plans: used when the AI can't be reached. jobKind() is the one detector: the plan and the
   // example demo below both use it. Order matters (first match wins). Words in English, Arabic and Roman Urdu.
   const KINDS = [
-    ["docs", /expir|renew|licen[cs]e|visa|emirates ?id|passport|insurance|document|permit|mulkiya|انتهاء|تجديد|رخص|تأشير|إقام|اقام|هوية|هويات|تأمين|وثائق|مستند/i],
+    ["docs", /expir|renew|licen[cs]e|visa|emirates ?id|passport|insurance (card|polic|renew|expir)|document|permit|mulkiya|انتهاء|تجديد|رخص|تأشير|إقام|اقام|هوية|هويات|تأمين|وثائق|مستند/i],
     ["time", /timesheet|time sheet|attendance|overtime|payroll|salar|wps|shifts?\b|hours worked|hazri|tankh|كشوف الدوام|كشف الدوام|ساعات الدوام|حضور|إضافي|رواتب|راتب/i],
-    ["compare", /compar|cheapest|(supplier|vendor)s?'? (quot|price|offer|rate)|best (price|rate|offer)|rfq|tender|three quotes|3 quotes|\blpo\b|purchase order|procure|مقارن|قارن|أرخص|ارخص|مناقص|عروض (أسعار )?الموردين|أمر شراء/i],
+    ["compare", /compar|cheapest|(supplier|vendor)s?'? (quot|price|offer|rate)|best (price|rate|offer)|rfq|tender|three quotes|3 quotes|\blpo\b|prices? from (suppliers|vendors)|procure|مقارن|قارن|أرخص|ارخص|مناقص|عروض (أسعار )?الموردين|أمر شراء/i],
     ["estimate", /estimat|measur|\bmet(er|re)s?\b|sqm|sq\.? ?ft|\bm2\b|square|boq|calculat|take-?off|dimension|naap|مقاس|متر|أمتار|مساحة|احسب|نحسب|كمية|كميات|تقدير/i],
     ["quotes", /quot|price|pricing|cost|proposal|rate (card|list)|qeemat|keemat|سعر|أسعار|اسعار|عرض|تسعير/i],
-    ["remind", /chas|follow|remind|unpaid|overdue|collect|payment|owe|paid|\bdue\b|debt|receivabl|udh(aa|a)r|دفع|يدفع|متأخر|تذكير|ملاحق|تحصيل|مستحق|ديون/i],
+    ["remind", /\bchas|follow|remind|unpaid|overdue|collect|payment|\bowe|paid|\bdue\b|debt|receivabl|udh(aa|a)r|دفع|يدفع|متأخر|تذكير|ملاحق|تحصيل|مستحق|ديون/i],
     ["report", /report|summar|dashboard|kpi|numbers|figures|تقرير|تقارير|ملخص|أرقام/i],
     ["invoice", /typ|enter|excel|sheet|data|copy|invoice|receipt|bill|record|entry|accounting|zoho|quickbooks|tally|bookkeep|expense|hisab|فاتور|فواتير|إكسل|اكسل|إدخال|بيانات|نسخ|إيصال|محاسب/i],
     ["report", /daily|weekly|monthly|sales|stock|مبيعات|مخزون|أسبوعي|يومي|شهري/i],
     ["book", /book|appoint|schedul|calendar|slot|reserv|حجز|موعد|مواعيد|جدول/i],
-    ["calls", /call|phone|ring|miss|مكالم|اتصال|هاتف|تفوت/i],
-    ["ask", /whatsapp|message|question|repl|answer|enquir|inquir|instagram|chat|\bdm\b|same|ask|sawal|واتساب|رسائل|أسئلة|نفس|إنستغرام|استفسار/i],
+    ["calls", /call|phone|\bring|miss|مكالم|اتصال|هاتف|تفوت/i],
+    ["ask", /whatsapp|message|question|repl|answer|enquir|inquir|instagram|chat|\bdm\b|same|ask|sawal|واتساب|رسائل|أسئلة|نفس|إنستغرام|استفسار/i],
   ];
   const jobKind = (text) => (KINDS.find((k) => k[1].test(text)) || ["other"])[0];
   const P = AR ? {
@@ -370,9 +370,9 @@ if (askForm) {
       if (savedNote) savedNote.textContent = p.startWhy || "";
     } else { $("#hours").textContent = p.hours; if (savedNote) savedNote.textContent = savedDefault; }
     ($(".plan") || $("#planTitle").parentElement).dir = p.lang === "ar" || p.lang === "ur" ? "rtl" : "ltr";
-    const ol = $("#steps"); ol.classList.remove("reveal"); void ol.offsetWidth;
+    const ol = $("#steps"); ol.classList.remove("pop"); void ol.offsetWidth;
     ol.innerHTML = p.steps.map(([b, s]) => `<li><div><b>${esc(b)}</b><span>${esc(s)}</span></div></li>`).join("");
-    ol.classList.add("reveal");
+    ol.classList.add("pop");
   };
   show(EX[0], local(EX[0]), true);
   async function ask(text) {

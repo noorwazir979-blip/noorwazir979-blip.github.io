@@ -68,3 +68,11 @@ figure.phone .b{margin:0}
 .band .steps li{color:var(--ink)}
 .band .steps li::before{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent)}
 .band .steps span{color:var(--muted)}
+
+/* 30 Nov 2026 fix: industry steps are "<b>title</b> text" (no wrapper div), so the 2-column grid from site.css put
+   the loose text in the 34px number column = one word per line. Use a block with the number circle on the side. */
+.band .steps li{display:block;position:relative;padding-inline-start:48px;min-height:34px}
+.band .steps li::before{position:absolute;inset-inline-start:0;top:-5px}
+/* 30 Nov 2026: "Your plan" box has 3 steps; the page-wide 4-column grid left an empty column and squeezed the titles. */
+.bench .isteps{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:20px}
+@media (max-width:560px){.bench .isteps{grid-template-columns:1fr}}

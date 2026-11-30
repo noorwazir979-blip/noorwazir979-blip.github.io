@@ -96,8 +96,8 @@ bdi{unicode-bidi:isolate}
 .steps li.thinking::before{display:none}
 .steps b{display:block;font-weight:600}
 .steps span{color:var(--night-muted);font-size:.97rem}
-.reveal li{animation:up .5s both}
-.reveal li:nth-child(2){animation-delay:.18s}.reveal li:nth-child(3){animation-delay:.36s}
+.pop li{animation:up .5s both}
+.pop li:nth-child(2){animation-delay:.18s}.pop li:nth-child(3){animation-delay:.36s}
 @keyframes up{from{opacity:.001;transform:translateY(8px)}}
 .saved{margin-top:24px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--night-line);padding-top:20px}
 .saved strong{font:700 2.2rem/1 var(--display);color:var(--mint);font-variant-numeric:tabular-nums}
