@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Quotation demo for Hayat Al Madina Carpentry</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f6f7fa">
+<meta name="description" content="A short demo: a long BOQ goes in, a ready quotation comes out.">
+<meta property="og:title" content="Quotation demo for Hayat Al Madina Carpentry"><meta property="og:description" content="A short demo by Noor: a long BOQ goes in, a ready quotation comes out."><meta property="og:image" content="https://nooraiconcierge.com/media/og.png">
+<link rel="icon" href="https://nooraiconcierge.com/assets/brand/favicon-96.png" type="image/png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light;--paper:#f6f7fa;--surface:#fff;--ink:#111a2e;--muted:#566079;--line:#dde2ec;--accent:#f0a23b;--accent-ink:#1b1204;--navy:#2b4a8a;--good:#1a7747;--bad:#c0352a;--bad-soft:#fbe7e4;--display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Instrument Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased;min-height:100dvh;display:flex;flex-direction:column}
+p{margin:0}
+.w{width:100%;max-width:720px;margin:0 auto;padding-inline:20px}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
+header img{height:26px;width:auto;display:block}
+header span{font-size:14px;color:var(--muted)}
+details{border-block:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:50px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary svg{width:20px;height:20px;flex:none;transition:transform .2s}details[open] summary svg{transform:rotate(180deg)}
+details ol{margin:0;padding:0 0 16px 22px}details li{padding:3px 0 3px 4px}
+main{flex:1;padding-block:22px 28px}
+#where{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+#bar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}#bar i{display:block;height:100%;background:var(--navy);transition:width .3s}
+h1{font:600 clamp(29px,7.4vw,42px)/1.08 var(--display);letter-spacing:-.03em;margin:18px 0 8px;text-wrap:balance;outline:0}
+.say{color:var(--muted);font-size:18px;max-width:46ch}
+#body{margin-top:20px}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px 16px;border-radius:4px 18px 18px 18px;background:var(--surface);border:1px solid var(--line)}
+.msg.us{background:#e3f5dc;border-color:#cbe6c1;border-radius:18px 4px 18px 18px}
+.who{font-weight:600;font-size:15px;margin-bottom:6px}
+.msg p+p{margin-top:12px}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:8px;margin-bottom:12px}
+.items button{font:500 15px/1.25 var(--body);color:var(--ink);text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:72px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+.items button[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.no{color:var(--bad);font-weight:600}.ok{color:var(--good);font-weight:600}
+.draw{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 10px 0;overflow:hidden}
+.draw svg{display:block;width:100%;max-height:390px}
+.gap{margin-top:14px}
+textarea{width:100%;font:400 17px/1.5 var(--body);color:var(--ink);background:var(--surface);border:1px solid #b9c1d0;border-radius:16px;padding:14px;resize:vertical}
+label{font-weight:600;display:block;margin-bottom:6px}
+.note{color:var(--muted);font-size:15px;margin-top:8px}
+.price{display:grid;grid-template-columns:1fr 128px;gap:4px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.price:first-child{border-top:0;padding-top:0}
+.price b{font-weight:600}.price small{display:block;color:var(--muted);font-size:15px}
+.price input[type=number]{width:100%;height:50px;font:600 18px var(--body);text-align:right;border:1px solid #b9c1d0;border-radius:12px;padding:0 12px;color:var(--ink);background:var(--surface);font-variant-numeric:tabular-nums}
+.price .check{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:500;margin:4px 0 0;cursor:pointer}.check input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--navy)}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:2px solid var(--ink);padding-top:14px}
+.total b{font:600 27px/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.end{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.end a{color:var(--navy);font-weight:600}
+#nav{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+#nav .w{display:flex;gap:10px;padding-block:12px}
+.btn{font:600 17px/1.2 var(--body);min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+#next{flex:1}.btn.ghost{background:transparent;color:var(--ink);border:1px solid #b9c1d0}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.long{height:330px;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 16px}
+.long p{padding:10px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.45;display:grid;grid-template-columns:26px 1fr}.long p:first-child{border:0}.long span{color:var(--muted);font-variant-numeric:tabular-nums}
+.link{background:none;border:0;color:var(--navy);font:600 17px/1.3 var(--body);text-decoration:underline;text-underline-offset:3px;min-height:48px;padding:0;margin-top:8px;cursor:pointer}
+.wa{display:inline-block;margin-top:10px;color:var(--navy);font-weight:600;padding:8px 0}
+.type{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:0 14px;margin-bottom:8px}.type summary{justify-content:flex-start;gap:14px;padding:10px 0;font-weight:400}
+.type summary>span{flex:1}.type b{display:block;font-weight:600;line-height:1.3}.type small{display:block;font-size:15px;line-height:1.4;color:var(--muted)}.type small.no{color:var(--bad)}
+.type i{width:38px;height:62px;flex:none;display:block}.type i svg{width:100%;height:100%;transform:none!important}
+.type p{font-size:15px;color:var(--muted);padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.type p.spec{color:var(--ink);font-weight:500}
+.file{border:1.5px dashed #8f9bb3;border-radius:18px;background:var(--surface);padding:20px 16px;text-align:center;cursor:pointer;position:relative;margin:0}.file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.file b{color:var(--navy);display:block}.file span{font-weight:400;font-size:15px;color:var(--muted);overflow-wrap:anywhere}.file:focus-within{outline:3px solid var(--navy);outline-offset:2px}
+#doc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px 18px;box-shadow:0 18px 40px -26px rgba(17,26,46,.5)}
+.dh{display:flex;justify-content:space-between;gap:14px;padding-bottom:14px;border-bottom:2px solid var(--ink)}.dh span{display:block;color:var(--muted)}.dh .r{text-align:right;font-size:14px;color:var(--muted);flex:none}.co{font:600 20px/1.15 var(--display);letter-spacing:-.02em}
+.q{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}.q small{display:block;font-size:14px;line-height:1.45;color:var(--muted)}.q small.no{color:var(--bad)}.q b{font-weight:600}.n{flex:none;font-variant-numeric:tabular-nums}.q.s{font-size:15px}.q.t{font-size:20px;border:0;padding-top:14px}
+.all{border-bottom:0}.all summary{font-size:15px}.stamp{font-size:14px;color:var(--muted);padding-top:10px}
+@media print{header,#nav,#where,#h,#say,.link,body>.w,#print{display:none!important}body{background:#fff;font-size:12pt}#doc{border:0;box-shadow:none;padding:0}.q{break-inside:avoid}.all summary svg{display:none}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="w"><a href="https://nooraiconcierge.com" aria-label="Noor AI Concierge website"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjEgMjkgMzc1IDYzIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImdyIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZkMjdhIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNmZmI4NGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjhhNGMiLz48L2xpbmVhckdyYWRpZW50PjxtYXNrIGlkPSJtcnIiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9Ii01MCIgeT0iLTUwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCI+PHJlY3QgeD0iLTUwIiB5PSItNTAiIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iODUiIGN5PSI1NiIgcj0iMjQiIGZpbGw9IiMwMDAiLz48L21hc2s+PG1hc2sgaWQ9Im1kciIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iLTUwIiB5PSItNTAiIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIj48cmVjdCB4PSItNTAiIHk9Ii01MCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxMDMiIGN5PSI1NiIgcj0iMTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxMCIvPjwvbWFzaz48bWFzayBpZD0iaXJyIiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4PSItNTAiIHk9Ii01MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiPjxyZWN0IHg9Ii01MCIgeT0iLTUwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjM4IiBjeT0iNTAiIHI9IjI5IiBmaWxsPSIjMDAwIi8+PC9tYXNrPjxtYXNrIGlkPSJpZHIiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9Ii01MCIgeT0iLTUwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+PHJlY3QgeD0iLTUwIiB5PSItNTAiIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNjIiIGN5PSI1MCIgcj0iMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxMCIvPjwvbWFzaz48L2RlZnM+PGc+CjxwYXRoIGQ9Ik0xMCA3OVY1NkExOSAxOSAwIDAgMSA0OCA1NlY3OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTExYTJlIiBzdHJva2Utd2lkdGg9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMyIgY3k9IjU2IiByPSIxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTExYTJlIiBzdHJva2Utd2lkdGg9IjEwIiBtYXNrPSJ1cmwoI21ycikiLz4KPGNpcmNsZSBjeD0iODUiIGN5PSI1NiIgcj0iMjQiIGZpbGw9IiMxMTFhMmUiIG1hc2s9InVybCgjbWRyKSIvPgo8cGF0aCBkPSJNOTQgMzkuMjdBMTkgMTkgMCAwIDEgOTQgNzIuNzNBMTkgMTkgMCAwIDEgOTQgMzkuMjdaIiBmaWxsPSJ1cmwoI2dyKSIgbWFzaz0idXJsKCNtZHIpIi8+CjxwYXRoIGQ9Ik0xNDAgNzlWNTZBMTkgMTkgMCAwIDEgMTU5IDM3SDE2MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTExYTJlIiBzdHJva2Utd2lkdGg9IjEwIi8+CjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNzYgNTIuNSkgc2NhbGUoLjc4KSI+PGc+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTExYTJlIiBzdHJva2Utd2lkdGg9IjQuNiI+CjxjaXJjbGUgY3g9IjExIiBjeT0iMjMiIHI9IjguNyIvPjxwYXRoIGQ9Ik0xOS43IDE0LjNWMzQiLz48cGF0aCBkPSJNMjkuMyAxNC4zVjM0Ii8+CjxwYXRoIGQ9Ik02MS4yNiAyOC41OUE4LjcgOC43IDAgMSAxIDYxLjI2IDE3LjQxIi8+PHBhdGggZD0iTTk5LjkgMzRWMjNBOC43IDguNyAwIDAgMSAxMTcuMyAyM1YzNCIvPgo8cGF0aCBkPSJNMTQyLjI2IDI4LjU5QTguNyA4LjcgMCAxIDEgMTQyLjI2IDE3LjQxIi8+PHBhdGggZD0iTTE1My45IDE0LjNWMzQiLz4KPHBhdGggZD0iTTE2My44IDIzSDE4MS4yQTguNyA4LjcgMCAxIDAgMTc4LjY1IDI5LjE1Ii8+PHBhdGggZD0iTTE5MC44IDM0VjIzQTguNyA4LjcgMCAwIDEgMTk5LjUgMTQuM0gyMDEuNSIvPgo8Y2lyY2xlIGN4PSIyMTcuNSIgY3k9IjIzIiByPSI4LjciLz48cGF0aCBkPSJNMjI2LjIgMTQuM1YzN0E4LjcgOC43IDAgMCAxIDIxNy41IDQ1LjdIMjEyIi8+CjxwYXRoIGQ9Ik0yMzUuOCAyM0gyNTMuMkE4LjcgOC43IDAgMSAwIDI1MC42NSAyOS4xNSIvPjwvZz4KPGNpcmNsZSBjeD0iODEuNiIgY3k9IjIzIiByPSIxMSIgZmlsbD0iIzExMWEyZSIvPgo8Y2lyY2xlIGN4PSIyOS4zIiBjeT0iNi41IiByPSIzLjEiIGZpbGw9InVybCgjZ3IpIi8+PGNpcmNsZSBjeD0iMTUzLjkiIGN5PSI2LjUiIHI9IjMuMSIgZmlsbD0idXJsKCNncikiLz48L2c+PC9nPjwvc3ZnPgo=" alt="Noor AI Concierge"></a><span id="tag">Demo, sample job</span></div></header>
+<div class="w"><details id="guide"><summary>How to use this demo<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
+<ol><li>Look at the long list, then tap the yellow button.</li><li>See the lines sorted into a few items. Tap one to look inside.</li><li>See the message that asks for what is missing.</li><li>Type your prices, and the quotation is ready.</li><li>Then try it with one of your own old jobs.</li></ol></details></div>
+<main class="w"><div id="where"><span id="count"></span><div id="bar"><i></i></div></div>
+<h1 id="h" tabindex="-1"></h1><p class="say" id="say"></p><div id="body"></div></main>
+<div id="nav"><div class="w"><button class="btn ghost" id="back">Back</button><button class="btn" id="next"></button></div></div>
+<script>
+// Reads one BOQ line and returns what is stated for each detail. Never fills a gap: anything unclear stays "ask".
+const WOODS=['white oak','red oak','teak','oak','ash','beech','meranti','mahogany','walnut','sapele','maple','pine','cherry','iroko'];
+const FACES=['melamine','veneer','pvc','laminate','hpl','acrylic'];
+const BOARDS=['mr mdf','moisture resistant mdf','mdf','plywood','chipboard','hdf'];
+const FINISH=['pu paint','pu polish','pu lacquer','melamine polish','polish','lacquer','varnish','paint','oil'];
+const COLOURS=['natural','off white','white','black','light grey','dark grey','grey','gray','beige','cream','brown','wenge'];
+const NAMES={size:'size',qty:'quantity',frame:'solid wood for the frame',architrave:'solid wood for the architrave',veneer:'veneer for the shutter',colour:'colour',finish:'finish (PU paint, PU polish or other)',board:'board (MDF, plywood or other)',facing:'facing (melamine, veneer or PVC)'};
+const cap=s=>/^(pvc|hpl|hdf)$/i.test(s)?s.toUpperCase():s.replace(/\b(pu|mdf|mr)\b/gi,m=>m.toUpperCase()).replace(/^./,m=>m.toUpperCase());
+function words(text,list){ // longest names first, each part of the text used once, in reading order
+  let t=text.toLowerCase(),out=[];
+  for(const w of [...list].sort((a,b)=>b.length-a.length)){
+    const re=new RegExp('\\b'+w.replace(/ /g,'[ -]+')+'(?:ed)?\\b','g');let m;
+    while((m=re.exec(t))){out.push([m.index,w]);t=t.slice(0,m.index)+'#'.repeat(m[0].length)+t.slice(m.index+m[0].length)}
+  }
+  return out.sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+}
+const uniq=a=>[...new Set(a)];
+const NO=/\b(no|not|without|except|tbc|tba|to be (confirmed|advised|selected|decided)|as per|same as|similar to|or similar|equal)\b/i;
+function pick(list,clause){const u=uniq(list);if(!u.length)return null;
+  if(u.length>1||NO.test(clause))return{ask:clause.trim()};
+  return{v:cap(u[0]),src:clause.trim()}}
+function readLine(raw){
+  const m=raw.match(/^\s*([A-Za-z]{1,3}[- ]?\d{1,3}[A-Za-z]?)\s*[:.)\-–]*\s+(.*)$/s)||[null,'',raw];
+  const ref=m[1].replace(/[- ]/g,'').toUpperCase(),text=m[2].trim(),low=text.toLowerCase(),f={};
+  const kind=/\b(cabinets?|wardrobes?|closets?|cupboards?|tv units?|vanity|dressers?)\b/.test(low)?'cabinet':/\bdoors?\b/.test(low)?'door':/\b(frame|architrave|shutter)\b/.test(low)?'door':'other';
+  const set=(k,v)=>{if(!v)return;const o=f[k];if(o&&o.v&&v.v&&o.v!==v.v)f[k]={ask:o.src+' / '+v.src};else if(!o||!o.v)f[k]=v};
+  const size=text.match(/\d+(?:\.\d+)?\s*(?:mm|cm|m)?\s*[x×*]\s*\d+(?:\.\d+)?(?:\s*(?:mm|cm|m)?\s*[x×*]\s*\d+(?:\.\d+)?)?\s*(?:mm|cm|m\b)?/i);
+  if(size)f.size={v:size[0].replace(/[×*]/g,'x').trim(),src:size[0].trim()};
+  const q=text.match(/\b(?:qty|quantity)\s*[:.=-]?\s*(\d+)/i)||text.match(/\b(\d+)\s*(?:nos?\b|pcs\b|pieces\b|sets?\b|doors\b|wardrobes\b)/i);
+  if(q)f.qty={v:q[1],src:q[0]};
+  const fd=text.match(/\bFD\s?(30|60|90|120)\b/i)||text.match(/\b(30|60|90|120)[ -]*min/i);
+  if(/\bnon[- ]?fire|not fire/i.test(text)){}else if(fd)f.fire={v:'FD'+fd[1],src:fd[0]};else if(/fire[- ]?rated|fire door/i.test(text))f.fire={v:'Rating not stated',src:'fire rated'};
+  // full stops inside sizes such as 0.9 are kept; commas and sentence ends split the line
+  let body=size?text.replace(size[0],' '):text;if(q)body=body.replace(q[0],' ');
+  for(const c of body.split(/[,;\n]|\.(?!\d)/)){
+    const l=c.toLowerCase();if(!l.trim())continue;
+    let rest=c;
+    if(/veneer/.test(l)){
+      // "teak veneer" or "veneer: teak"
+      const w=words(l,WOODS),fr=/\b(frame|architrave)\b/.test(l);
+      if(!fr){set('veneer',pick(w,c));rest=c.replace(new RegExp('\\b('+WOODS.join('|')+')\\b','gi'),' ')}
+    }
+    const hasF=/\bframes?\b/.test(l),hasA=/\barchitraves?\b/.test(l);
+    if(hasF||hasA){
+      const w=words(l.replace(/\b(white oak|red oak|\w+)\s+veneer(ed)?\b/g,' '),WOODS);
+      if(hasF&&hasA&&w.length===2&&w[0]!==w[1]&&!/\bor\b/.test(l)){const fi=l.indexOf('frame')<l.indexOf('architrave')?0:1;set('frame',pick([w[fi]],c));set('architrave',pick([w[1-fi]],c))}
+      else{if(hasF)set('frame',pick(w,c));if(hasA)set('architrave',pick(w,c))}
+      const v=l.match(/\b(white oak|red oak|\w+)\s+veneer/);if(v&&WOODS.includes(v[1])&&/\b(shutter|leaf)\b/.test(l))set('veneer',{v:cap(v[1]),src:c.trim()});
+    }
+    set('board',pick(words(l,BOARDS),c));
+    if(kind==='cabinet'){
+      const fc=words(l.replace(/melamine polish/g,' '),FACES);set('facing',pick(fc,c));
+    }
+    set('finish',pick(words(l,FINISH),c));
+    // colour: RAL code, "<name> colour/stain", "colour <name>", or a plain colour word
+    const ral=l.match(/\bral\s?(\d{4})\b/),named=rest.match(/([A-Za-z]+(?: [A-Za-z]+)?)\s+(?:colou?r|stain(?:ed)?)\b/i),after=rest.match(/\bcolou?r\s*[:=-]?\s+([A-Za-z]+(?: [A-Za-z]+)?)/i);
+    if(/\bcolou?r|\bstain/.test(l)&&NO.test(c))set('colour',{ask:c.trim()});
+    else if(ral)set('colour',{v:'RAL '+ral[1],src:c.trim()});
+    else if(/\bcolou?r|\bstain/.test(l)&&/\bor\b/.test(l))set('colour',{ask:c.trim()});
+    else if(after&&words(after[1],COLOURS.concat(WOODS)).length)set('colour',{v:cap(after[1].toLowerCase()),src:c.trim()});
+    else if(named&&!/^(in|with|and|the|any)$/i.test(named[1]))set('colour',{v:cap(named[1].toLowerCase().replace(/^(in|with|and|the) /,'')),src:c.trim()});
+    else if(after)set('colour',{v:cap(after[1].toLowerCase()),src:c.trim()});
+    else set('colour',pick(words(l.replace(/(white|red) oak/g,' '),COLOURS),c));
+  }
+  const title=text.split(/[,.;]/)[0].trim().slice(0,60)||'Item';
+  return{ref,title,kind,f,raw:text};
+}
+function need(it){
+  if(it.kind==='door')return['size','qty','frame','architrave','veneer','colour','finish'];
+  if(it.kind==='cabinet'){const v=it.f.facing&&it.f.facing.v;return['size','qty','board','facing','colour'].concat(/^(Veneer)$/.test(v||'')?['finish']:[])}
+  return[];
+}
+const missing=it=>need(it).filter(k=>!(it.f[k]&&it.f[k].v));
+function readAll(text){const n={};return text.split(/\n+/).filter(l=>l.trim()).map((l,i)=>{const it=readLine(l);if(!it.ref)it.ref='Item '+(i+1);if(n[it.ref])it.ref+=' ('+(++n[it.ref])+')';else n[it.ref]=1;return it})}
+function addReply(items,reply){
+  for(const l of reply.split(/\n+/)){if(!l.trim())continue;const r=readLine(l),it=items.find(x=>x.ref.toUpperCase()===r.ref);if(!it)continue;
+    if(it.kind==='cabinet'){const r2=readLine(r.ref+' cabinet, '+r.raw);r.f=r2.f}
+    for(const k of ['size','qty','frame','architrave','veneer','colour','finish','board','facing'])if(!(it.f[k]&&it.f[k].v)&&r.f[k]&&r.f[k].v)it.f[k]={v:r.f[k].v,src:r.f[k].src,reply:true}}
+  return items;
+}
+function ask(items){
+  const b=items.filter(i=>missing(i).length).map(i=>i.ref+', '+i.title+'\n'+missing(i).map(k=>'- '+NAMES[k][0].toUpperCase()+NAMES[k].slice(1)+(i.f[k]&&i.f[k].ask?' (you wrote "'+i.f[k].ask+'")':'')).join('\n'));
+  return b.length?'Hello, thank you for your request. To give you a correct price, please confirm these details:\n\n'+b.join('\n\n')+'\n\nYou can reply here. Thank you.':'';
+}
+
+
+
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TONE={teak:'#a8703a',oak:'#c9a067','white oak':'#d6b98a','red oak':'#c08a5c',ash:'#dcc39a',beech:'#d3a273',meranti:'#a5593c',mahogany:'#7e3a26',walnut:'#6a4630',sapele:'#8d4a2e',maple:'#e2c79c',pine:'#e0bd80',cherry:'#a9603c',iroko:'#a3743f','dark walnut':'#4f3324','light oak':'#d9bd8c',wenge:'#3a2a22',white:'#f7f6f2','matt white':'#f4f3ef','off white':'#efeadd',black:'#2b2b2d',grey:'#9a9da3',gray:'#9a9da3','light grey':'#c6c9ce','dark grey':'#5d6066',beige:'#dccfb4',cream:'#efe4c8',brown:'#7a5236'};
+const val=(i,k)=>i.f[k]&&i.f[k].v,tone=n=>TONE[(n||'').toLowerCase()];
+function draw(i){
+  const defs='<defs><pattern id="gap" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#fbe7e4"/><rect width="5" height="14" fill="#eba79f"/></pattern><filter id="grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".11 .006" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .16  0 0 0 0 .08  0 0 0 0 .03  1.5 0 0 0 -.52"/></filter></defs>';
+  const wood=(x,y,w,h,c,g=.6)=>c?`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`+(g?`<rect x="${x}" y="${y}" width="${w}" height="${h}" filter="url(#grain)" opacity="${g}"/>`:''):`<rect x="${x+1}" y="${y+1}" width="${w-2}" height="${h-2}" fill="url(#gap)" stroke="#c0352a" stroke-width="2" stroke-dasharray="7 5"/>`;
+  const lab=(y,tx,k,v)=>`<path d="M${tx} ${y+4}H258" stroke="${v?'#566079':'#c0352a'}" stroke-width="1.5"/><circle cx="${tx}" cy="${y+4}" r="3.5" fill="${v?'#111a2e':'#c0352a'}"/><text x="265" y="${y}" font-size="14" fill="#566079">${k}</text><text x="265" y="${y+18}" font-size="16" font-weight="600" fill="${v?'#111a2e':'#c0352a'}">${esc(v||'Missing')}</text>`;
+  const col=val(i,'colour'),solid=/white|black|gr[ea]y|beige|cream|ral/i.test(col||'');
+  let b='',l='',alt='';
+  if(i.kind==='door'){
+    const f=val(i,'frame'),a=val(i,'architrave'),v=val(i,'veneer'),dbl=/double/i.test(i.raw);
+    const sc=v?(tone(col)||tone(v)||'#c9a067'):null,ft=n=>n&&(tone(col)||tone(n)||'#c9a067');
+    b+='<rect x="20" y="22" width="200" height="378" fill="#150d08"/>';
+    b+=wood(18,20,204,16,ft(a))+wood(18,36,16,364,ft(a))+wood(206,36,16,364,ft(a));
+    b+=wood(38,40,164,12,ft(f))+wood(38,52,12,348,ft(f))+wood(190,52,12,348,ft(f));
+    b+=wood(54,56,132,342,sc,solid?.12:.6);
+    b+=dbl?'<path d="M120 56V398" stroke="#2b1a10" stroke-width="2"/><rect x="109" y="210" width="4" height="44" rx="2" fill="#d9dde3" stroke="#6b7280"/><rect x="127" y="210" width="4" height="44" rx="2" fill="#d9dde3" stroke="#6b7280"/>':'<rect x="165" y="222" width="15" height="5" rx="2.5" fill="#d9dde3" stroke="#6b7280"/><circle cx="178" cy="224.500" r="5" fill="#d9dde3" stroke="#6b7280"/>';
+    b+='<path d="M54 56H186V398" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="2"/>';
+    if(i.f.fire)b+=`<rect x="76" y="78" width="88" height="24" rx="4" fill="#1d2f57"/><text x="120" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">${esc(/^FD/.test(i.f.fire.v)?i.f.fire.v:'Fire rated')}</text>`;
+    l=lab(44,214,'Architrave',a)+lab(112,196,'Frame',f)+lab(190,170,'Shutter veneer',v)+lab(268,150,'Colour',col)+lab(346,150,'Finish',val(i,'finish'));
+    alt=`Door. Architrave ${a||'not stated'}, frame ${f||'not stated'}, shutter veneer ${v||'not stated'}, colour ${col||'not stated'}`;
+  }else if(i.kind==='cabinet'){
+    const bd=val(i,'board'),fc=val(i,'facing'),low=/kitchen|tv|vanity/i.test(i.raw),c=fc?(tone(col)||'#d8c8ac'):null,y=low?210:40,h=low?170:350;
+    b+=wood(16,y-10,212,10,bd?'#c8ab82':null,.15)+wood(16,y,10,h,bd?'#c8ab82':null,.15)+wood(218,y,10,h,bd?'#c8ab82':null,.15);
+    for(let n=0;n<3;n++){const x=28+n*63;b+=wood(x,y+2,61,h-4,c,solid||!tone(col)?.08:.55)+`<rect x="${x}" y="${y+2}" width="61" height="${h-4}" fill="none" stroke="#000" stroke-opacity=".2"/><rect x="${x+(n===1?6:50)}" y="${low?y+16:y+h/2-22}" width="4" height="44" rx="2" fill="#7b828e"/>`}
+    b+=`<rect x="24" y="${y+h}" width="196" height="${398-y-h}" fill="#4b5262"/>`;
+    const t=low?200:60,g=low?62:70;l=lab(t,222,'Board',bd)+lab(t+g,200,'Facing',fc)+lab(t+2*g,190,'Colour',col)+(need(i).includes('finish')?lab(low?138:t+210,low?222:180,'Finish',val(i,'finish')):'');
+    alt=`Cabinet. Board ${bd||'not stated'}, facing ${fc||'not stated'}, colour ${col||'not stated'}`;
+  }else return '<p style="padding:40px 14px 60px;margin:0;text-align:center">Not a door or cabinet line.<br>Your team would check this one.</p>';
+  return `<svg viewBox="0 0 390 400" role="img" aria-label="${esc(alt)}" font-family="Instrument Sans,Segoe UI,sans-serif">${defs}${b}${l}</svg>`;
+}
+
+// ---- the sample: 4 villas, 40 lines, written the way real lists are (same door, different words)
+const V=n=>{const b=n%2;return[
+ `Main entrance door, double leaf, 1800 x 2400 mm, frame and architrave solid teak, shutter teak veneer, natural colour, PU polish, 1 no`,
+ b?`Kitchen door, 900 x 2100 mm, frame and architrave solid beech, walnut veneer, dark walnut colour, 1 no`:`Kitchen door 900 x 2100 mm, walnut veneer, colour dark walnut, solid beech frame and architrave, qty 1`,
+ b?`Bedroom door, 900 x 2100 mm, frame and architrave solid beech, oak veneer, natural colour, PU polish, 1 no`:`Master bedroom door, oak veneer, natural colour, PU polished, 900 x 2100 mm, beech frame and architrave, qty 1`,
+ `Bedroom door 900 x 2100 mm, solid beech frame and architrave, shutter in oak veneer, colour natural, PU polish, 1 no`,
+ b?`Guest bedroom door, 900 x 2100 mm, shutter oak veneer, frame and architrave beech, PU polish, natural colour, 1 no`:`Bedroom door, 900 x 2100 mm, frame and architrave solid beech, oak veneer, natural colour, PU polish, 1 no`,
+ `Bathroom door, 800 x 2100 mm, frame and architrave solid meranti, ash veneer, white colour, PU paint, 2 nos`,
+ b?`Bathroom door 800 x 2100 mm, ash veneer, meranti frame and architrave, colour white, PU painted, qty 1`:`Guest bathroom door, 800 x 2100 mm, frame and architrave meranti, ash veneer, white colour, PU paint, 1 no`,
+ `Bedroom wardrobe, 2400 x 2700 x 600 mm, MDF with melamine, light oak colour, 1 no`,
+ b?`Wardrobe, 2400 x 2700 x 600 mm, light oak colour, melamine on MDF, qty 1`:`Bedroom wardrobe 2400 x 2700 x 600 mm, MDF, melamine, colour light oak, 1 no`,
+ `Kitchen cabinets, 4200 x 900 x 600 mm, MDF, matt white colour, 1 no`]};
+const BOQ=[1,2,3,4].flatMap(v=>V(v).map((l,k)=>`V${v}${String(k+1).padStart(2,'0')} ${l}`)).join('\n');
+const FILL=[['door','walnut','finish','PU polish'],['cabinet','','facing','PVC']];
+const KEYS=['size','frame','architrave','veneer','board','facing','colour','finish'];
+const LABEL={size:'Size',qty:'Quantity',frame:'frame',architrave:'architrave',veneer:'veneer',board:'',facing:'',colour:'colour',finish:''};
+let S={step:1,own:false,text:'',file:'',price:{},cert:{}},G=[],rest=[],nLines=0,note='';
+
+// ---- turn a real BOQ (Excel rows, PDF rows or pasted text) into one line per item
+const COUNT=/^(nos?|nr|ea|each|pcs?|pieces?|sets?|units?|doors?|leaf|item)\.?$/i,JUNK=/^\s*(sub[- ]?total|grand total|total|carried|brought|page\s*\d|amount in words|vat\b)/i;
+const num=s=>{const n=parseFloat(String(s??'').replace(/,/g,''));return isFinite(n)?n:null};
+const tidy=s=>String(s??'').replace(/\s+/g,' ').trim();
+const sizes=s=>s.replace(/(\d(?:[\d.]*))\s*(mm|cm|m)?\s*\(?[WHDLT]\)?(?=\s*(?:[xX×*,;.)]|$|\s))/g,(m,n,u)=>n+(u?' '+u:''));
+function fromTable(rows){
+  const h=rows.findIndex(r=>r.some(c=>/desc|particular|scope|item name/i.test(c??''))&&r.some(c=>/\b(qty|quantity|quan|qnty)\b/i.test(c??'')));
+  if(h<0)return null;
+  const H=rows[h],at=re=>H.findIndex(c=>re.test(c??'')),d=at(/desc|particular|scope|item name/i),q=at(/\b(qty|quantity|quan|qnty)\b/i),u=at(/\bunit\b|\buom\b/i),out=[];let head='';
+  for(const r of rows.slice(h+1)){
+    const extra=r.filter((c,i)=>i!==d&&i!==q&&i!==u&&i>d&&/[a-z]{3}/i.test(c??'')&&!/^\s*(aed|dhs)/i.test(c)).map(tidy);
+    let t=tidy([r[d],...extra].filter(Boolean).join(', '));const n=num(r[q]);if(JUNK.test(t)||!t&&!n)continue;if(!t)t='Line we could not read';
+    if(n==null){if(out.length&&/^[a-z(,&-]/.test(t))out[out.length-1].t+=' '+t;else out.push({t,head:true});continue}
+    out.push({t,q:n,u:u>=0?tidy(r[u]):''});
+  }
+  return out;
+}
+function fromText(rows){
+  rows=rows.map(tidy).filter(r=>r&&!JUNK.test(r));let last=0;
+  const start=r=>{let m=r.match(/^([A-Za-z]{1,3}[-. ]?\d{1,4}[A-Za-z]?|\d+(?:\.\d+)+)[.):]?\s+(?=\S)/);if(m&&!/^(ral|fd|mm|no|qty)/i.test(m[1]))return m;m=r.match(/^(\d{1,4})[.)]?\s+(?=[A-Za-z(])/);if(m&&+m[1]===last+1){last=+m[1];return m}return null};
+  const st=rows.map(start),coded=st.filter(Boolean).length>=2,out=[];
+  rows.forEach((r,i)=>{
+    const m=st[i];let t=m?r.slice(m[0].length):r,q=null,u='';
+    let e=t.match(/[\s,(]+(nos?|nr|ea|each|pcs?|sets?|sqm|m2|lm|rm)\.?\s+(\d+(?:\.\d+)?)(?:\s+[\d,.\-]+)*\s*$/i);if(e){u=e[1];q=num(e[2])}
+    else if((e=t.match(/[\s,(]+(\d+(?:\.\d+)?)\s*(nos?|nr|ea|each|pcs?|sets?|sqm|m2|lm|rm)\.?\)?(?:\s+[\d,.\-]+)*\s*$/i))){q=num(e[1]);u=e[2]}
+    else if((e=t.match(/[\s,(]+(?:qty|quantity)\s*[:.=-]?\s*(\d+)\)?\s*$/i)))q=num(e[1]);
+    if(e)t=t.slice(0,e.index);
+    if(coded&&!m&&out.length&&!out[out.length-1].head){const p=out[out.length-1];p.t+=' '+t;if(q!=null&&p.q==null){p.q=q;p.u=u}return}
+    out.push({t,q,u});
+  });
+  return out;
+}
+function parse(text){
+  const rows=text.split(/\r?\n/);
+  return(rows.filter(r=>r.includes('\t')).length>=2&&fromTable(rows.map(r=>r.split('\t'))))||fromText(rows.map(r=>r.replace(/\t+/g,'  ')));
+}
+// "1000mm x 2100mm", "1000 x 2100 mm" and "1 x 2.1 m" are the same size
+function sizeKey(s){const n=s.match(/\d+(?:\.\d+)?/g).map(Number),u=(s.match(/mm|cm|m\b/i)||[''])[0].toLowerCase();if(!u&&Math.max(...n)<100)return s;return n.map(x=>Math.round(x*({cm:10,m:1000}[u]||1))).join('x')}
+function group(list){
+  const m=new Map();rest=[];nLines=list.length;
+  for(const x of list){
+    const it=readLine(sizes(x.t));it.raw=x.t;
+    if(x.q!=null)it.f.qty={v:String(x.q)};
+    if(x.head||it.kind==='other'||(x.u&&!COUNT.test(x.u))){rest.push(x);continue}
+    if(!S.own&&S.step>=4)for(const[k,w,f,v]of FILL)if(it.kind===k&&!val(it,f)&&(!w||new RegExp(w,'i').test(val(it,'veneer')||'')))it.f[f]={v};
+    const key=[it.kind,/double/i.test(it.raw),...KEYS.map(k=>it.f[k]?(k==='size'?sizeKey(it.f[k].v):it.f[k].v||'?'+it.f[k].ask):''),it.f.fire?it.f.fire.v:''].join('|').toLowerCase();
+    let g=m.get(key);if(!g){g={key,it,lines:[],n:0,noQty:0};m.set(key,g)}
+    g.lines.push(x);const q=num(val(it,'qty'));if(q==null)g.noQty++;else g.n+=q;
+  }
+  G=[...m.values()];
+  G.forEach((g,i)=>{g.id='g'+i;const c={};g.lines.forEach(l=>{const t=tidy(readLine(sizes(l.t)).title.replace(/\s+\d[\d.]*\s*(mm|cm|m)?\s*[x×*].*$/i,''));c[t]=(c[t]||0)+1});g.name=Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].length-b[0].length)[0][0];
+    if(g.noQty)delete g.it.f.qty;g.miss=missing(g.it);
+    g.spec=KEYS.map(k=>{const v=val(g.it,k);return v?(LABEL[k]&&k!=='size'?v+' '+LABEL[k]:v):''}).filter(Boolean).join(', ')});
+}
+const build=()=>group(parse(S.own?S.text:BOQ));
+
+// PDF tables: find the header, then give every wrapped description line to the item whose quantity it belongs to
+function pdfTable(pages){
+  let H=null;const out=[];
+  for(const R of pages){
+    const h=R.findIndex(r=>/desc|particular|scope/i.test(r.t)&&/\b(qty|quantity|quan)\b/i.test(r.t));
+    if(h>=0){const f=re=>R[h].c.find(c=>re.test(c.s));H={d:f(/desc|particular|scope/i),q:f(/\b(qty|quantity|quan)\b/i),u:f(/\bunit\b|\buom\b/i),all:R[h].c}}
+    if(!H||!H.d||!H.q||H.d===H.q)return null;
+    const mid=c=>c.x+c.w/2,near=c=>H.all.reduce((a,b)=>Math.abs(mid(b)-mid(c))<Math.abs(mid(a)-mid(c))?b:a),edge=Math.min(H.q.x,H.u?H.u.x:1e9)-4;
+    const rows=R.slice(h+1).map(r=>{let q=null,u='',d=[];r.c.forEach((c,i)=>{
+      if(c.x>=edge){const m=c.s.match(/^([A-Za-z]{1,6}\.?)\s+([\d.,]+)$/);if(m){u=m[1];q=num(m[2]);return}if(near(c)===H.q&&num(c.s)!=null&&/^[\d,.\s]+$/.test(c.s))q=num(c.s);else if(H.u&&near(c)===H.u)u=c.s;return}
+      if(i===0&&/^\s*([A-Z]|[A-Z]{0,3}[-.]?\d+(\.\d+)*[A-Za-z]?)[.)]?\s*$/.test(c.s)&&mid(c)<H.d.x+H.d.w/2&&r.c.length>1)return;
+      d.push(c.s)});return{y:r.y,q,u,d:tidy(d.join(' '))}}).filter(r=>r.d||r.q!=null);
+    const an=rows.map((r,i)=>r.q!=null?i:-1).filter(i=>i>=0);if(!an.length)continue;
+    const isHead=r=>r.q==null&&r.d.length<60&&r.d===r.d.toUpperCase()&&/[A-Z]{3}/.test(r.d);
+    let from=0;an.forEach((a,k)=>{
+      const nx=k+1<an.length?an[k+1]:rows.length;let cut=nx,big=-99;
+      for(let i=a+1;i<=Math.min(nx,rows.length-1);i++){const g=rows[i-1].y-rows[i].y+(/^[A-Z][a-z]{2}/.test(rows[i].d)?6:/^[a-z(,&-]/.test(rows[i].d)?-6:0);if(g>=big-.3){big=Math.max(big,g);cut=i}}
+      if(k+1===an.length){cut=a+1;while(cut<rows.length&&!JUNK.test(rows[cut].d)&&!isHead(rows[cut])&&rows[cut-1].y-rows[cut].y<17)cut++}
+      const part=rows.slice(from,cut);part.filter(isHead).forEach(r=>out.push(r.d+'\t\t'));
+      out.push((part.filter(r=>!isHead(r)&&!JUNK.test(r.d)).map(r=>r.d).join(' ')||'Line we could not read')+'\t'+rows[a].u+'\t'+rows[a].q);from=cut});
+    rows.slice(from).filter(r=>r.d&&!JUNK.test(r.d)).forEach(r=>out.push(r.d+'\t\t'));
+  }
+  return out.length?'Description\tUnit\tQty\n'+out.join('\n'):null;
+}
+// ---- files, read on this device only
+const LIB={};
+const lib=src=>LIB[src]||(LIB[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete LIB[src];s.remove();no(Error('net'))};document.head.append(s)}));
+const PDF='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/',XLS='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+// load the readers early, so nobody waits after choosing a file
+const early=async()=>{try{await lib(PDF+'pdf.min.js');await lib(PDF+'pdf.worker.min.js');await lib(XLS)}catch{}};
+async function readFile(f){
+  if(/\.(xlsx?|xlsm)$/i.test(f.name)){
+    await lib(XLS);
+    const wb=XLSX.read(await f.arrayBuffer());let best='';
+    for(const n of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:''}).filter(r=>r.some(c=>tidy(c)));const t=rows.map(r=>r.map(tidy).join('\t')).join('\n');best+=(best?'\n':'')+t}
+    return best;
+  }
+  if(/\.pdf$/i.test(f.name)||f.type==='application/pdf'){
+    await lib(PDF+'pdf.min.js');
+    await lib(PDF+'pdf.worker.min.js'); // read in the page itself: works on every phone and also from a saved file
+    const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;const pages=[];
+    for(let p=1;p<=Math.min(doc.numPages,60);p++){
+      const c=await(await doc.getPage(p)).getTextContent(),R=[];
+      for(const t of c.items){if(!t.str.trim())continue;const y=t.transform[5];let r=R.find(r=>Math.abs(r.y-y)<4);if(!r)R.push(r={y,c:[]});r.c.push({x:t.transform[4],w:t.width,s:t.str,f:Math.abs(t.transform[3])||9})}
+      R.sort((a,b)=>b.y-a.y).forEach(r=>{r.c.sort((a,b)=>a.x-b.x);
+        r.c=r.c.reduce((o,c)=>{const l=o[o.length-1];if(l&&c.x-(l.x+l.w)<c.f*.34){l.s+=(c.x-(l.x+l.w)>.8&&!/\s$/.test(l.s)?' ':'')+c.s;l.w=c.x+c.w-l.x}else o.push({...c});return o},[]);r.t=r.c.map(c=>c.s).join(' ')});
+      pages.push(R);
+    }
+    return pdfTable(pages)||pages.flat().map(r=>r.t).join('\n');
+  }
+  if(/\.(csv)$/i.test(f.name))return(await f.text()).split(/\r?\n/).map(l=>(l.match(/("([^"]|"")*"|[^,]*)(,|$)/g)||[]).map(c=>c.replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"')).join('\t')).join('\n');
+  if(/^text|^$/.test(f.type)&&/\.txt$/i.test(f.name))return f.text();
+  throw Error('type');
+}
+
+// ---- screens
+const plural=(n,w)=>n+' '+w+(n===1?'':'s'),aed=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const thumb=g=>draw(g.it).replace(/viewBox="[^"]*"/,g.it.kind==='door'?'viewBox="14 18 212 384"':'viewBox="10 26 224 376"').replace(/<path d="M\d+ \d+H258.*$/s,'</svg>');
+const open=g=>!g.noQty&&(S.own||!g.miss.length)&&(!g.it.f.fire||S.cert[g.key]);
+const p=g=>open(g)?+S.price[g.key]||0:0,sub=()=>G.reduce((t,g)=>t+p(g)*g.n,0),priced=()=>G.filter(g=>p(g)>0).length;
+const askText=()=>{const b=G.filter(g=>g.miss.length).map(g=>g.name+' ('+(g.noQty?plural(g.lines.length,'line'):plural(g.n,'piece'))+')\n'+g.miss.map(k=>'- '+NAMES[k][0].toUpperCase()+NAMES[k].slice(1)+(g.it.f[k]&&g.it.f[k].ask?' (you wrote "'+g.it.f[k].ask+'")':'')).join('\n'));
+  return 'Hello, thank you for your request. To give you a correct price, please confirm:\n\n'+b.join('\n\n')+'\n\nThank you.'};
+const today=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const TOTAL=()=>aed(sub()*1.05);
+const left=()=>rest.filter(r=>!r.head).length+G.filter(g=>!p(g)).reduce((t,g)=>t+g.lines.length,0);
+const quote=()=>`<div id="doc"><div class="dh"><div><b class="co">Hayat Al Madina Carpentry</b><span>Quotation</span></div><div class="r">${today()}<br>${S.own?'From your BOQ':'4 villas, sample job'}</div></div>
+ ${G.filter(g=>p(g)>0).map(g=>`<div class="q"><div><b>${esc(g.name)}</b><small>${esc(g.spec)}</small>${g.miss.length?`<small class="no">To confirm: ${esc(g.miss.map(k=>k==='qty'?'quantity':k).join(', '))}</small>`:''}<small>${g.n} x ${aed(p(g))}</small></div><b class="n">${aed(p(g)*g.n)}</b></div>`).join('')}
+ <div class="q s"><span>Subtotal</span><span class="n">${aed(sub())}</span></div><div class="q s"><span>VAT 5%</span><span class="n">${aed(sub()*.05)}</span></div><div class="q t"><b>Total</b><b class="n">AED ${TOTAL()}</b></div>
+ <details class="all"><summary>See all ${G.filter(g=>p(g)>0).reduce((t,g)=>t+g.lines.length,0)} lines with prices${CH}</summary>${G.filter(g=>p(g)>0).flatMap(g=>g.lines.map(l=>[g,l])).map(([g,l],i)=>{const q=l.q??num(val(readLine(l.t),'qty'))??0;return`<div class="q s"><span>${i+1}. ${esc(l.t)} <small>${q} x ${aed(p(g))}</small></span><span class="n">${aed(q*p(g))}</span></div>`}).join('')}</details>
+ ${left()?`<p class="stamp no">Not in this total: ${plural(left(),'line')}. See them in step 2.</p>`:''}<p class="stamp">${S.own?'Demo result. Your team checks every line before it goes out.':'Sample quotation. These are not real prices.'}</p></div>`;
+const CH='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>';
+const SCREENS={
+ 1:()=>S.own?{h:'Use your own BOQ',say:'Pick an old job you already priced, and compare.',next:'Sort this job',
+   body:`<label class="file" for="file"><input id="file" type="file" accept=".pdf,.xlsx,.xls,.xlsm,.csv,.txt"><b>Choose a PDF or Excel file</b><span id="fname">${S.file?esc(S.file):'It stays on this device. Nothing is sent to us.'}</span></label><p class="note" id="fnote" role="status">${note}</p>
+   <label for="own" class="gap">Or paste the list here</label><textarea id="own" rows="7" placeholder="Bedroom door, 900 x 2100 mm, oak veneer, 4 nos">${esc(S.text)}</textarea><p class="note">Works with typed English lists of doors and cabinets.</p>`}
+  :{h:'A customer sends you 40 lines',say:'Four villas. Doors, wardrobes and kitchens. They want a price today.',next:'Sort this job',
+   body:`<div class="long" tabindex="0" role="region" aria-label="The customer's list">${BOQ.split('\n').map((l,i)=>`<p><span>${i+1}</span>${esc(l.replace(/^V\d+ /,''))}</p>`).join('')}</div><button class="link" id="mine">Use your own BOQ instead</button>`},
+ 2:()=>{const m=G.reduce((t,g)=>t+g.miss.length,0);return !G.length?{h:'No doors or cabinets found',say:'If your file is a scan or a photo, this demo cannot read it. Send it on WhatsApp and Noor will show you the result.',next:'Try another list',body:`<a class="wa" target="_blank" rel="noopener" href="${WA}">Send it to Noor on WhatsApp</a>`}
+   :{h:`${plural(nLines-(S.own?rest.filter(r=>r.head).length:0),'line')}, only ${G.length} to price`,say:'The same door is often written in different words. It is counted once.',next:m?'Ask what is missing':'Go to prices',
+   body:G.map(g=>`<details class="type"><summary><i>${thumb(g)}</i><span><b>${esc(g.name)}</b><small>${g.noQty?'Quantity not stated':plural(g.n,'piece')}, from ${plural(g.lines.length,'line')}</small>${g.miss.length?`<small class="no">Missing: ${esc(g.miss.map(k=>k==='qty'?'quantity':k).join(', '))}</small>`:''}</span>${CH}</summary><p class="spec">${esc(g.spec)}</p>${g.lines.map(l=>`<p>${esc(l.t)}</p>`).join('')}</details>`).join('')+
+    (rest.length?`<details class="type"><summary><i></i><span><b>For your team</b><small>${plural(rest.length,'line')} that this demo does not price</small></span>${CH}</summary>${rest.map(l=>`<p>${esc(l.t)}</p>`).join('')}</details>`:'')}},
+ 3:()=>({h:'One message asks for the rest',say:'It is already written. Your team sends it on WhatsApp.',next:S.own?'Go to prices':'The customer replies',body:`<div class="msg us">${esc(askText())}</div>`}),
+ 4:()=>({h:`Type ${plural(G.filter(g=>!g.noQty).length,'price')}${S.own?'':', not 40'}`,say:S.own?'Your prices, for one piece. The system never sets a price.':'The customer replied: PU polish for the kitchen door, PVC for the cabinets. Now your team sets the prices.',next:'Make the quotation',
+   body:G.map(g=>`<div class="price"><div><b>${esc(g.name)}</b><small>${g.noQty?'':plural(g.n,'piece')+', '}${esc(val(g.it,'size')||'size not stated')}</small></div>`+(open(g)?`<input type="number" inputmode="decimal" min="0" step="any" placeholder="AED each" aria-label="Price for one, in AED, ${esc(g.name)}" data-price="${esc(g.id)}" value="${esc(S.price[g.key]||'')}">`:g.noQty?'<span class="no">No quantity</span>':'<span></span>')+
+    (g.it.f.fire?`<label class="check"><input type="checkbox" data-cert="${esc(g.id)}" ${S.cert[g.key]?'checked':''}>Fire door: our team checked the certificate</label>`:'')+'</div>').join('')+
+    `<div class="total"><span>Total with 5% VAT</span><b id="sum">AED ${TOTAL()}</b></div><button class="link" id="fill">Fill in example numbers</button>`}),
+ 5:()=>({h:'The quotation is ready',say:left()?'Your prices, the VAT and the total. Nobody typed it again.':'Every line, the VAT and the total. Nobody typed it again.',next:'Next',body:quote()+'<button class="link" id="print">Print or save as PDF</button>'}),
+ 6:()=>({h:'The follow-up is ready too',say:'If the customer is quiet for 3 days, your team gets this message to send.',next:S.own?'Try another BOQ':'Now try your own BOQ',
+   body:`<div class="msg us">${esc(`Hello, we sent you our quotation of AED ${TOTAL()} on ${today()}.\n\nDo you have any questions, or would you like to change anything?\n\nThank you,\nHayat Al Madina Carpentry`)}</div><div class="end"><p>Want this for every job? Tell Noor what your day looks like, and get one fixed price in writing.</p><a class="wa" target="_blank" rel="noopener" href="${WA}">Message Noor on WhatsApp</a></div>`})
+};
+const WA='https://wa.me/971589358857?text='+encodeURIComponent('Hi Noor, this is Hayat Al Madina Carpentry. I tried the demo.');
+function ready(){$('next').disabled=S.step===1&&S.own&&!S.text.trim()||S.step===4&&!priced()}
+function render(focus){
+  if(S.step>1||!S.own)build();const c=SCREENS[S.step]();
+  $('count').textContent=`Step ${S.step} of 6`;$('bar').firstElementChild.style.width=S.step/6*100+'%';
+  $('h').textContent=c.h;$('say').textContent=c.say;$('body').innerHTML=c.body;$('next').textContent=c.next;$('tag').textContent=S.own?'Demo, your job':'Demo, sample job';
+  $('back').hidden=S.step===1&&!S.own;ready();
+  if(focus){scrollTo(0,0);$('h').focus({preventScroll:true})}
+}
+function go(n,push=true){S.step=n;$('guide').open=false;if(push)try{history.pushState({n,own:S.own},'')}catch{}render(true)}
+const mine=()=>{Object.assign(S,{own:true,text:'',file:'',price:{},cert:{}});note='';go(1)};
+const gaps=()=>G.some(g=>g.miss.length);
+$('next').onclick=()=>{
+  if(S.step===6||S.step===2&&!G.length)return mine();
+  if(S.step===1){S.price={};S.cert={}}
+  go(S.step===2&&!gaps()?4:S.step+1)};
+$('back').onclick=()=>{if(S.step===1){S.own=false;return go(1)}if(S.step===4){S.step=2;build();return go(gaps()?3:2)}go(S.step-1)};
+addEventListener('popstate',e=>{const s=e.state,was=S.own;S.own=!!(s&&s.own);if(was!==S.own){S.price={};S.cert={}}let n=s&&s.n||1;if(S.own&&!S.text.trim())n=1;if(n>4&&!Object.keys(S.price).length)n=4;go(n,false)});
+const byId=i=>G.find(g=>g.id===i);
+$('body').onclick=e=>{const i=e.target.id;
+  if(i==='mine')mine();else if(i==='print')print();
+  else if(i==='fill'){const ex=S.own?[]:[4000,1500,1200,900,3000,7000];G.forEach((g,k)=>{if(open(g))S.price[g.key]=ex[k]||1000});render()}};
+$('body').onchange=async e=>{const t=e.target;if(t.id!=='file'||!t.files[0])return;const f=t.files[0];$('fname').textContent=f.name;$('fnote').textContent='Reading your file... On slow internet the first file can take half a minute.';$('next').disabled=true;
+  try{const x=await readFile(f);if(S.step!==1||!S.own)return;S.file=f.name;S.text=x;note=x.trim()?'File read. Tap Sort this job.':'This file has no typed text, so it may be a scan or a photo. Send it to Noor on WhatsApp instead.'}
+  catch(err){S.file='';note=err.message==='type'?'Please choose a PDF, Excel, CSV or text file.':err.message==='net'?'The file reader could not load. Check the internet, or paste the list below.':'This file could not be opened. Please paste the list below.'}
+  render()};
+$('body').oninput=e=>{const t=e.target;
+  if(t.id==='own'){S.text=t.value;ready()}
+  else if(t.dataset.price){S.price[byId(t.dataset.price).key]=t.value>=0?t.value:'';$('sum').textContent='AED '+TOTAL();ready()}
+  else if(t.dataset.cert){S.cert[byId(t.dataset.cert).key]=t.checked;const id=t.dataset.cert;render();document.querySelector(`[data-cert="${id}"]`).focus()}};
+addEventListener('beforeprint',()=>{const d=document.querySelector('.all');if(d)d.open=true});
+render();
+if(document.readyState==='complete')setTimeout(early,1500);else addEventListener('load',()=>setTimeout(early,1500));
+}
+
+</script></body></html>
